@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>10X City – Single Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f4f3f1;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .page-shell {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(12px, 4vw, 32px);
+    }
+
+    .page {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 760px;              /* keeps line length readable on big screens */
+      margin: 0 auto;
+      background: #fdfaf5;
+      border-radius: 10px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.18);
+      padding: clamp(20px, 4vw, 40px) clamp(22px, 4vw, 46px) 60px;
+      overflow-y: auto;
+    }
+
+    .kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #b38a44;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+      line-height: 1.7;
+      margin-bottom: 10px;
+      color: #3b3324;
+    }
+
+    .page-number {
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #b0a58f;
+    }
+
+    /* Simple next / prev controls if you want them later */
+    .nav {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #7c7362;
+      user-select: none;
+    }
+    .nav span {
+      padding: 6px 10px;
+      background: rgba(253,250,245,0.9);
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .page-shell {
+        padding: 6px;
+      }
+      .page {
+        border-radius: 0;
+        box-shadow: none;
+        height: 100vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-shell">
+  <div class="page" id="page">
+    <div class="kicker" id="page-kicker">Closing</div>
+    <h1 id="page-title">One City as a Gift</h1>
+
+    <p>Every city on Earth could copy the forms. Few can copy the attention.</p>
+
+    <p>A 10X city is not perfect. It simply cares.</p>
+
+    <p>It cares enough to measure, to adjust, to train, to redesign. It cares enough
+       to be honest when something isn’t working. It cares enough to treat one
+       hotel, one street, one microculture as the beginning of a new standard.</p>
+
+    <p>If even one city on Earth were allowed to grow from this level of attention,
+       the rest would have a clear comparison. This is what this book is for.</p>
+
+    <div class="page-number" id="page-number">12</div>
+  </div>
+</div>
+
+<script>
+  // If you later want multiple pages, set them up here and wire to the nav.
+  const pages = [
+    {
+      kicker: "Closing",
+      title: "One City as a Gift",
+      number: "12",
+      body: [
+        "Every city on Earth could copy the forms. Few can copy the attention.",
+        "A 10X city is not perfect. It simply cares.",
+        "It cares enough to measure, to adjust, to train, to redesign. It cares enough to be honest when something isn’t working. It cares enough to treat one hotel, one street, one microculture as the beginning of a new standard.",
+        "If even one city on Earth were allowed to grow from this level of attention, the rest would have no excuse. This is what this book is for."
+      ]
+    }
+  ];
+
+  // Example renderer (currently just uses the first page).
+  function renderPage(index = 0) {
+    const p = pages[index];
+    document.getElementById("page-kicker").textContent = p.kicker || "";
+    document.getElementById("page-title").textContent = p.title || "";
+    document.getElementById("page-number").textContent = p.number || "";
+
+    const pageEl = document.getElementById("page");
+    // Remove existing paragraphs (except kicker, title, page-number)
+    [...pageEl.querySelectorAll("p")].forEach(el => el.remove());
+
+    const beforeNumber = document.getElementById("page-number");
+    p.body.forEach(text => {
+      const para = document.createElement("p");
+      para.textContent = text;
+      pageEl.insertBefore(para, beforeNumber);
+    });
+  }
+
+  renderPage(0);
+</script>
+</body>
+</html>
